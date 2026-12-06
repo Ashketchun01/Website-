@@ -1,0 +1,19 @@
+# InfinityFree-compatible Apache configuration
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Never serve SQL dumps (or notes/logs) over the web. Works on Apache 2.2 and 2.4.
+<FilesMatch "\.(sql|md|log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block direct browser access to config/ and includes/ (PHP still loads them server-side).
+<IfModule mod_alias.c>
+    RedirectMatch 403 ^/(.*/)?(config|includes)/
+</IfModule>
